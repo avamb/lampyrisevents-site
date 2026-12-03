@@ -801,7 +801,7 @@
                         "venue": "Teatr Palladium",
                         "price_from": "155",
                         "currency": "PLN",
-                        "partner_url": "",
+                        "partner_url": "https://tickets.lampyrisevents.com/events/lampyrissro/2539988",
                         "slug": "esencia-flamenca-warszawa-24-02-2027"
                     }
                 ],
@@ -861,11 +861,11 @@
                         "sells_here": false,
                         "availability": null,
                         "sell_end_ts": null,
-                        "partner_url": "",
-                        "partner_label": "",
+                        "partner_url": "https://tickets.lampyrisevents.com/events/lampyrissro/2539988",
+                        "partner_label": "Organiser",
                         "url": "https://lampyrisevents.com/events/esencia-flamenca-warszawa-24-02-2027/",
                         "status_post": "publish",
-                        "status": "soon"
+                        "status": "open"
                     },
                     {
                         "id": 9902,

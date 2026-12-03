@@ -3032,7 +3032,7 @@
                 "price_from": "155",
                 "currency": "PLN",
                 "description_html": "",
-                "partner_url": "",
+                "partner_url": "https://tickets.lampyrisevents.com/events/lampyrissro/2539988",
                 "partner_urls_extra": [],
                 "bil24": {
                     "action_id": "",
@@ -3066,7 +3066,7 @@
                     "alternative_operator_2": "",
                     "alternative_operator_3": "",
                     "bil24_age": "12+",
-                    "buy_button_link": "",
+                    "buy_button_link": "https://tickets.lampyrisevents.com/events/lampyrissro/2539988",
                     "buy_button_link_alternative_1": "",
                     "buy_button_link_alternative_2": "",
                     "buy_button_link_alternative_3": "",
@@ -3109,7 +3109,9 @@
                     "price_from": "155",
                     "currency": "PLN",
                     "sell_end_time": "",
-                    "ticket_offices": []
+                    "ticket_offices": [
+                        "https://tickets.lampyrisevents.com/events/lampyrissro/2539988"
+                    ]
                 }
             ]
         },
