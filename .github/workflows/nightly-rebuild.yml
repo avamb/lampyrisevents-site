@@ -1,7 +1,6 @@
 # The site is static: "current" and "past" events are decided by date at BUILD time.
-# This job rebuilds it every night so an event that has ended moves to Past events by itself.
-# A new commit (the stamp file) breaks the Docker layer cache; the Dokploy deploy webhook then rebuilds the site.
-# Secret DOKPLOY_DEPLOY_TOKEN = the refresh token of the Dokploy compose lampyris_site_prod (it can only redeploy that one site).
+# This job pushes a stamp commit every night; Dokploy auto-deploy (compose lampyris_site_prod, branch main)
+# rebuilds the site on that push, and the new commit breaks the Docker layer cache, so ended events move to Past events by themselves.
 name: nightly-rebuild
 on:
   schedule:
@@ -10,14 +9,9 @@ on:
 permissions:
   contents: write
 jobs:
-  rebuild:
+  stamp:
     runs-on: ubuntu-latest
-    env:
-      DEPLOY_TOKEN: ${{ secrets.DOKPLOY_DEPLOY_TOKEN }}
     steps:
-      - name: Check the secret
-        run: |
-          if [ -z "$DEPLOY_TOKEN" ]; then echo "::error::Secret DOKPLOY_DEPLOY_TOKEN is not set"; exit 1; fi
       - uses: actions/checkout@v4
       - name: Stamp
         run: |
@@ -27,6 +21,3 @@ jobs:
           git add data/rebuild-stamp.txt
           git commit -m "chore: nightly rebuild stamp"
           git push origin HEAD:main
-      - name: Redeploy
-        run: |
-          curl -fsS -X POST "https://app.andreevmaster.com/api/deploy/compose/${DEPLOY_TOKEN}" -H "Content-Type: application/json" -d '{}'
