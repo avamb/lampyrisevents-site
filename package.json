@@ -9,7 +9,7 @@
     "build": "astro build && arena-site-kit postbuild && node tools/postbuild-redirects-extra.mjs && node tools/trim-csp-hashes.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "prepare:data": "node tools/build-snapshot.mjs && node tools/prepare-media.mjs && node tools/prepare-fonts.mjs",
+    "prepare:data": "node tools/build-snapshot.mjs && node tools/fetch-tour-media.mjs && node tools/prepare-media.mjs && node tools/prepare-fonts.mjs",
     "gen:manifest": "node tools/gen-manifest.mjs",
     "check": "npm run check:types && npm run check:dist",
     "check:types": "astro check",

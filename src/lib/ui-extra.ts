@@ -7,6 +7,12 @@ export interface UiExtra {
   gallery: string;
   /** Heading of the video block. */
   video: string;
+  /** Lightbox and video block of a tour: "Open photo %d of %d" (button of a gallery photo), close, previous, next, link to a video. */
+  openPhoto: string;
+  closePhoto: string;
+  prevPhoto: string;
+  nextPhoto: string;
+  watchVideo: string;
   /** Pagination: previous / next page. */
   prev: string;
   next: string;
@@ -46,6 +52,11 @@ export const uiExtra: Record<string, UiExtra> = {
   en: {
     gallery: 'Gallery',
     video: 'Video',
+    openPhoto: 'Open photo %d of %d',
+    closePhoto: 'Close',
+    prevPhoto: 'Previous photo',
+    nextPhoto: 'Next photo',
+    watchVideo: 'Watch the video',
     prev: 'Previous',
     next: 'Next',
     page: 'Page %d',
@@ -73,6 +84,11 @@ export const uiExtra: Record<string, UiExtra> = {
   cs: {
     gallery: 'Galerie',
     video: 'Video',
+    openPhoto: 'Otevřít fotografii %d z %d',
+    closePhoto: 'Zavřít',
+    prevPhoto: 'Předchozí fotografie',
+    nextPhoto: 'Další fotografie',
+    watchVideo: 'Přehrát video',
     prev: 'Předchozí',
     next: 'Další',
     page: 'Strana %d',
@@ -100,6 +116,11 @@ export const uiExtra: Record<string, UiExtra> = {
   de: {
     gallery: 'Galerie',
     video: 'Video',
+    openPhoto: 'Foto %d von %d öffnen',
+    closePhoto: 'Schließen',
+    prevPhoto: 'Vorheriges Foto',
+    nextPhoto: 'Nächstes Foto',
+    watchVideo: 'Video ansehen',
     prev: 'Zurück',
     next: 'Weiter',
     page: 'Seite %d',
@@ -127,6 +148,11 @@ export const uiExtra: Record<string, UiExtra> = {
   et: {
     gallery: 'Galerii',
     video: 'Video',
+    openPhoto: 'Ava foto %d / %d',
+    closePhoto: 'Sulge',
+    prevPhoto: 'Eelmine foto',
+    nextPhoto: 'Järgmine foto',
+    watchVideo: 'Vaata videot',
     prev: 'Eelmine',
     next: 'Järgmine',
     page: 'Leht %d',
@@ -154,6 +180,11 @@ export const uiExtra: Record<string, UiExtra> = {
   fi: {
     gallery: 'Galleria',
     video: 'Video',
+    openPhoto: 'Avaa kuva %d / %d',
+    closePhoto: 'Sulje',
+    prevPhoto: 'Edellinen kuva',
+    nextPhoto: 'Seuraava kuva',
+    watchVideo: 'Katso video',
     prev: 'Edellinen',
     next: 'Seuraava',
     page: 'Sivu %d',
@@ -181,6 +212,11 @@ export const uiExtra: Record<string, UiExtra> = {
   hu: {
     gallery: 'Galéria',
     video: 'Videó',
+    openPhoto: '%d. fotó megnyitása (%d)',
+    closePhoto: 'Bezárás',
+    prevPhoto: 'Előző fotó',
+    nextPhoto: 'Következő fotó',
+    watchVideo: 'Videó megtekintése',
     prev: 'Előző',
     next: 'Következő',
     page: '%d. oldal',
@@ -208,6 +244,11 @@ export const uiExtra: Record<string, UiExtra> = {
   lt: {
     gallery: 'Galerija',
     video: 'Vaizdo įrašas',
+    openPhoto: 'Atidaryti nuotrauką %d iš %d',
+    closePhoto: 'Uždaryti',
+    prevPhoto: 'Ankstesnė nuotrauka',
+    nextPhoto: 'Kita nuotrauka',
+    watchVideo: 'Žiūrėti vaizdo įrašą',
     prev: 'Ankstesnis',
     next: 'Kitas',
     page: '%d puslapis',
@@ -235,6 +276,11 @@ export const uiExtra: Record<string, UiExtra> = {
   lv: {
     gallery: 'Galerija',
     video: 'Video',
+    openPhoto: 'Atvērt fotogrāfiju %d no %d',
+    closePhoto: 'Aizvērt',
+    prevPhoto: 'Iepriekšējā fotogrāfija',
+    nextPhoto: 'Nākamā fotogrāfija',
+    watchVideo: 'Skatīties video',
     prev: 'Iepriekšējā',
     next: 'Nākamā',
     page: '%d. lapa',
@@ -262,6 +308,11 @@ export const uiExtra: Record<string, UiExtra> = {
   pl: {
     gallery: 'Galeria',
     video: 'Wideo',
+    openPhoto: 'Otwórz zdjęcie %d z %d',
+    closePhoto: 'Zamknij',
+    prevPhoto: 'Poprzednie zdjęcie',
+    nextPhoto: 'Następne zdjęcie',
+    watchVideo: 'Obejrzyj wideo',
     prev: 'Poprzednia',
     next: 'Następna',
     page: 'Strona %d',
@@ -289,6 +340,11 @@ export const uiExtra: Record<string, UiExtra> = {
   ru: {
     gallery: 'Галерея',
     video: 'Видео',
+    openPhoto: 'Открыть фото %d из %d',
+    closePhoto: 'Закрыть',
+    prevPhoto: 'Предыдущее фото',
+    nextPhoto: 'Следующее фото',
+    watchVideo: 'Смотреть видео',
     prev: 'Назад',
     next: 'Далее',
     page: 'Страница %d',
@@ -316,6 +372,11 @@ export const uiExtra: Record<string, UiExtra> = {
   uk: {
     gallery: 'Галерея',
     video: 'Відео',
+    openPhoto: 'Відкрити фото %d з %d',
+    closePhoto: 'Закрити',
+    prevPhoto: 'Попереднє фото',
+    nextPhoto: 'Наступне фото',
+    watchVideo: 'Дивитися відео',
     prev: 'Назад',
     next: 'Далі',
     page: 'Сторінка %d',
