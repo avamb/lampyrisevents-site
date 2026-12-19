@@ -39,8 +39,10 @@ FROM nginx:1.27-alpine AS web
 ARG KIT=/app/node_modules/arena-site-kit
 COPY --from=deps ${KIT}/nginx/default.conf.template /etc/nginx/templates/default.conf.template
 # The sales page embeds an OpenStreetMap map (no cookies): the kit's frame-src gets it in every build.
-RUN sed -i -e "s#https://www.youtube-nocookie.com#https://www.youtube-nocookie.com https://www.openstreetmap.org#" /etc/nginx/templates/default.conf.template \
-    && grep -c 'www.openstreetmap.org' /etc/nginx/templates/default.conf.template
+# Tour pages also embed Vimeo and Rutube players and may play an mp4 from any https host (media-src; the kit has none, so default-src 'self' would block it). Photos come from the Arena API origin, which img-src already has.
+RUN sed -i -e "s#https://www.youtube-nocookie.com#https://www.youtube-nocookie.com https://www.openstreetmap.org https://player.vimeo.com https://rutube.ru#" \
+       -e "s#object-src 'none'#media-src 'self' https:; object-src 'none'#" /etc/nginx/templates/default.conf.template \
+    && grep -c 'www.openstreetmap.org' /etc/nginx/templates/default.conf.template && grep -c 'player.vimeo.com' /etc/nginx/templates/default.conf.template && grep -c "media-src 'self' https:" /etc/nginx/templates/default.conf.template
 # Embedded Stripe payment (spec 65 paragraphs 5 and 9): with EMBEDDED_PAYMENT=1 the CSP also allows Stripe and the Arena widget script, and inline styles: the widget writes its styles into its shadow root at run time, and a hash list makes browsers ignore 'unsafe-inline'. Off by default, so staging keeps the kit's strict CSP.
 ARG EMBEDDED_PAYMENT=
 ARG PUBLIC_ARENA_WIDGET_API=https://api.arenasoldout.com

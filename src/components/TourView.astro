@@ -13,6 +13,7 @@ import { eventPath, pagePath, ticketsPath } from '../lib/routes.ts';
 import { fmt, language, ui } from '../lib/i18n.ts';
 import { citiesLabel, citiesOf, dateBlock, dateRange, priceText, sessionAction, dateLong } from '../lib/view.ts';
 import { formatMoney } from 'arena-site-kit/lib/events';
+import { tourMedia } from '../lib/tour-media.ts';
 import { defaultLanguage, languages, siteUrl } from '../../site.config.ts';
 
 interface Props { slug: string; lang: string; }
@@ -36,7 +37,9 @@ const actionOf = (e: (typeof tour.events)[number]) => (e.primary ? sessionAction
 const openCities = live.filter((e) => actionOf(e).kind === 'partner').length;
 const openLine = openCities > 0 ? fmt(t.tour.openIn, citiesLabel(openCities, t.tour.cities, intl)) : '';
 const nextWhen = next?.primary ? dateLong(next.primary.start_at, next.timezone, intl).date : '';
-const wide = Boolean(series.hero_url || series.hero_video_url);
+const media = tourMedia(series as Parameters<typeof tourMedia>[0], series.name);
+const { photos, videos } = media;
+const wide = Boolean(media.heroImage || media.heroVideoFile);
 const description = series.description_html ? sanitizeHtml(series.description_html) : '';
 const partnersHtml = series.partners_text_html ? sanitizeHtml(series.partners_text_html) : '';
 const eyebrow = [t.tour.label, range, citiesLabel(cities.length || tour.events.length, t.tour.cities, intl)].filter(Boolean).join(' · ');
@@ -57,10 +60,10 @@ const tidy = (v?: string | null) => {
     <section class={wide ? 'lp-hero lp-hero--wide' : 'lp-hero'}>
       {wide && (
         <div class="lp-hero__wide">
-          {series.hero_video_url ? (
-            <video src={series.hero_video_url} poster={series.hero_url ?? undefined} autoplay muted loop playsinline preload="metadata"></video>
+          {media.heroVideoFile ? (
+            <video src={media.heroVideoFile} poster={media.heroImage || undefined} autoplay muted loop playsinline preload="metadata"></video>
           ) : (
-            <img src={series.hero_url ?? ''} alt="" width="1600" height="640" />
+            <img src={media.heroImage} alt="" width="1600" height="640" />
           )}
         </div>
       )}
@@ -147,5 +150,45 @@ const tidy = (v?: string | null) => {
       </div>
       <PartnersBox lang={lang} />
     </div>
+
+    {videos.length > 0 && (
+      <section class="lp-event__below lp-tour-videos">
+        <h2>{t.x.video}</h2>
+        <div class="lp-videos">
+          {videos.map((v) => v.type === 'embed' ? (
+            <div class="lp-video"><iframe src={v.src} title={series.name} loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          ) : v.type === 'file' ? (
+            <div class="lp-video"><video src={v.src} controls playsinline preload="metadata" title={series.name}></video></div>
+          ) : (
+            <p class="lp-video-link"><a href={v.url} target="_blank" rel="noopener noreferrer">{t.x.watchVideo}</a></p>
+          ))}
+        </div>
+      </section>
+    )}
+    {photos.length > 0 && (
+      <section class="lp-event__below lp-tour-gallery" data-lp-gallery>
+        <h2>{t.x.gallery}</h2>
+        <ul class="lp-gallery">
+          {photos.map((p, i) => (
+            <li>
+              <button type="button" class="lp-gallery__open" data-index={i} aria-label={fmt(t.x.openPhoto, i + 1, photos.length)}>
+                <img src={p.url} alt={p.alt} width="400" height="500" loading="lazy" decoding="async" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <dialog class="lp-lightbox" data-lp-lightbox aria-label={t.x.gallery}>
+          <button type="button" class="lp-lightbox__btn lp-lightbox__close" data-act="close" aria-label={t.x.closePhoto}>×</button>
+          <button type="button" class="lp-lightbox__btn lp-lightbox__prev" data-act="prev" aria-label={t.x.prevPhoto}>‹</button>
+          <figure class="lp-lightbox__fig"><img class="lp-lightbox__img" alt="" /></figure>
+          <button type="button" class="lp-lightbox__btn lp-lightbox__next" data-act="next" aria-label={t.x.nextPhoto}>›</button>
+          <p class="lp-lightbox__count" aria-live="polite"></p>
+        </dialog>
+      </section>
+    )}
   </div>
+
+<script>
+  import '../scripts/tour-gallery.ts';
+</script>
 </Base>
