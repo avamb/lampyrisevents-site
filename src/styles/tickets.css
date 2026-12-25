@@ -97,6 +97,7 @@ body:has(arena-tickets[data-cart-open]) .cn-bar { display: none; }
 .tk-foot__help, .tk-foot__by { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 .tk-foot__label { color: var(--lp-muted); }
 .tk-foot a { color: var(--lp-ink); text-decoration: underline; text-underline-offset: 3px; }
+.tk-foot button { font: inherit; padding: 0; border: 0; background: none; color: var(--lp-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .tk-foot__by a[aria-label='Arena'] { display: inline-flex; text-decoration: none; }
 .tk-foot__by img { display: block; height: 20px; width: auto; }
 .tk-foot__top { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }

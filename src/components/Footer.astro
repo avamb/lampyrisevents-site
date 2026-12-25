@@ -31,6 +31,7 @@ const columns = [
   {
     title: 'Lampyris Events',
     links: [link('about-us', t.nav.aboutUs), link('contacts', t.nav.contacts)],
+    cookieSettings: true,
   },
 ];
 const copyright = t.footer.copyright.replace('{year}', String(new Date().getFullYear()));
@@ -55,6 +56,7 @@ const processing = t.footer.processing.split(PROCESSOR);
         <h3>{c.title}</h3>
         <ul>
           {c.links.map((l) => <li><a href={l.href} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+          {c.cookieSettings && <li><button type="button" data-lp-cookie-settings>{t.cookie.settings}</button></li>}
         </ul>
       </nav>
     ))}

@@ -40,7 +40,8 @@ npx arena-site-kit check-dist
 - i18n: `src/lib/i18n.ts` (`ui(lang)`, `language(lang)`, `fmt()`), dictionaries `i18n/<lang>.json`.
 - Layouts: `src/layouts/Base.astro` (head, robots, hreflang, header, footer, cookie banner, tracking) and `Page.astro`.
   Components in `src/components` (Header, Footer, Icon, islands/CookieBanner.svelte).
-- Cookie banner: kit `createConsent` in notice mode (cookie `lp_consent`): tracking is ON until the visitor declines.
+- Cookie banner: the site ASKS (cookie `lp_consent`). `src/scripts/consent.ts` wraps the kit's `createConsent`: tracking is OFF until
+  the visitor presses Accept. `src/scripts/consent-effects.ts` passes the choice to the ticket widget and deletes tracking cookies.
 
 ### Data source (one setting)
 
