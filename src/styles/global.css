@@ -115,6 +115,8 @@ main { flex: 1 0 auto; width: 100%; }
 .cn-bar__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; }
 .cn-bar__button { font: 700 14px/1 var(--lp-font); padding: 11px 20px; border-radius: 6px; border: 2px solid var(--lp-yellow); background: var(--lp-yellow); color: var(--lp-ink); cursor: pointer; }
 .cn-bar:focus { outline: none; }
+/* Opened on purpose from the footer: above everything, also the widget's checkout sheet. */
+.cn-bar--reopened { z-index: 2147483647; }
 .cn-bar__button:hover { filter: brightness(.95); }
 
 /* 404 */

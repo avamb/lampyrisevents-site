@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { transform } from '@astrojs/compiler';
 import { startTracking } from 'arena-site-kit/scripts/tracking';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { uiExtra } from '../lib/ui-extra.ts';
@@ -193,10 +195,55 @@ describe('ticket widget', () => {
     expect(widget.get('tracking-consent')).toBe('granted');
   });
 
-  it('is told before its own script (head slot) runs', () => {
-    const base = read('../layouts/Base.astro');
-    expect(base.indexOf('startConsentEffects(consent)')).toBeGreaterThan(0);
-    expect(base.indexOf('startConsentEffects(consent)')).toBeLessThan(base.indexOf('<slot name="head" />'));
+  it('follows a choice made in another tab, also without tracking ids', () => {
+    widget = new Map();
+    document.body.dataset.ga4Id = document.body.dataset.metaPixelId = '';
+    loadPage();
+    chooseConsent(true);
+    jar.set('_fbp', 'x');
+    store({ granted: false, version: consent.version });
+    window.dispatchEvent(new Event('focus'));
+    expect(widget.get('tracking-consent')).toBe('denied');
+    expect(jar.has('_fbp')).toBe(false);
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it.each(['focus', 'pageshow', 'visibilitychange'])('follows decline, accept, then decline in another tab (%s)', (type) => {
+    widget = new Map();
+    loadPage();
+    chooseConsent(true);
+    chooseConsent(false);
+    chooseConsent(true);
+    expect(widget.get('tracking-consent')).toBe('granted');
+    jar.set('_ga', 'x');
+    store({ granted: false, version: consent.version });
+    (type === 'visibilitychange' ? document : window).dispatchEvent(new Event(type));
+    expect(widget.get('tracking-consent')).toBe('denied');
+    expect(jar.has('_ga')).toBe(false);
+    expect(win['ga-disable-G-1']).toBe(true);
+  });
+});
+
+describe('page script', () => {
+  /** What the COMPILED layout loads, in page order: Astro numbers script blocks in reverse, so the source order proves nothing. */
+  it('is the only one of the layout and comes before the head slot', async () => {
+    const url = new URL('../layouts/Base.astro', import.meta.url);
+    const out = await transform(readFileSync(url, 'utf8'), { filename: fileURLToPath(url), renderScript: true, resolvePath: async (s) => s });
+    const calls = [...out.code.matchAll(/renderScript\(\$\$result,"[^"]*index=(\d+)/g)];
+    const loaded = calls.map((m) => /import '(.*)'/.exec((out.scripts[Number(m[1])] as { code: string }).code)?.[1]);
+    expect(loaded).toEqual(['../scripts/page.ts']);
+    expect(calls[0].index).toBeLessThan(out.code.indexOf('$$slots["head"]'));
+  });
+
+  it.each([[undefined, 2], ['', 0]])('with data-personal=%o loads %i tracking scripts, and always runs the effects', async (personal, count) => {
+    if (personal !== undefined) document.body.dataset.personal = personal;
+    store({ granted: true, version: consent.version });
+    vi.resetModules();
+    await import('./page.ts');
+    expect(scripts).toHaveLength(count);
+    jar.set('_ga', 'x');
+    chooseConsent(false);
+    expect(jar.has('_ga')).toBe(false);
   });
 });
 

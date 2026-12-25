@@ -1,5 +1,5 @@
 /**
- * What the visitor's choice does to a page besides starting the scripts (tracking.ts):
+ * What the visitor's choice does to a page besides starting the scripts (page.ts):
  * tells the ticket widget, deletes the tracking cookies and unloads scripts that already run after a revoke.
  * Loaded on every page from <head>, before the widget script, so the widget starts with the right attributes.
  */
@@ -55,13 +55,15 @@ export function startConsentEffects(consent: ConsentApi): void {
   const sweep = () => {
     if (!consent.trackingAllowed()) deleteTrackingCookies();
   };
-  setWidgetConsent(consent);
-  sweep(); // also cookies left from the time the site tracked without asking
+  const apply = () => {
+    setWidgetConsent(consent);
+    sweep();
+  };
+  apply(); // also deletes cookies left from the time the site tracked without asking
 
   let revoked = false;
   window.addEventListener(consent.event, () => {
-    setWidgetConsent(consent);
-    sweep();
+    apply();
     if (consent.trackingAllowed() || !trackingRuns() || revoked) return;
     revoked = true;
     revokePixel();
@@ -72,10 +74,13 @@ export function startConsentEffects(consent: ConsentApi): void {
   });
   window.addEventListener('pagehide', sweep);
 
-  // Declined in another tab, or this page came back from the back/forward cache: stop here as well.
+  // The choice may have changed in another tab, or before this page came back from the back/forward cache:
+  // the widget and the cookies always follow it, a running script is shut down.
   const recheck = () => {
+    apply();
     if (!revoked && trackingRuns() && !consent.trackingAllowed()) window.dispatchEvent(new CustomEvent(consent.event, { detail: { granted: false } }));
   };
   window.addEventListener('pageshow', recheck);
+  window.addEventListener('focus', recheck);
   document.addEventListener('visibilitychange', recheck);
 }

@@ -29,8 +29,8 @@ describe('pending order', () => {
 describe('cookie bar on the sales page', () => {
   const css = read('../styles/tickets.css');
 
-  it('is hidden while the widget has a checkout sheet open', () => {
-    expect(css).toContain('body:has(arena-tickets[data-cart-open]) .cn-bar { display: none; }');
+  it('is hidden while the widget has a checkout sheet open, unless opened from the footer', () => {
+    expect(css).toContain('body:has(arena-tickets[data-cart-open]) .cn-bar:not(.cn-bar--reopened) { display: none; }');
   });
 
   it('sits at the top on phones, clear of the cart bar at the bottom', () => {

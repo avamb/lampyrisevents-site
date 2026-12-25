@@ -38,8 +38,8 @@ arena-tickets {
    own "Buy tickets" is hidden: it would only scroll back to the plan behind the open payment window. */
 .tk-page:has(arena-tickets[data-cart-open]) .tk-pill--buy { display: none; }
 /* The cookie bar must never cover the widget's Pay button: it is hidden while a checkout sheet is open (it comes back
-   when the sheet closes), and on phones it sits at the top, because the widget's cart bar sticks to the bottom. */
-body:has(arena-tickets[data-cart-open]) .cn-bar { display: none; }
+   when the sheet closes; a bar the visitor opened from the footer stays), and on phones it sits at the top, because the widget's cart bar sticks to the bottom. */
+body:has(arena-tickets[data-cart-open]) .cn-bar:not(.cn-bar--reopened) { display: none; }
 @media (max-width: 767px) {
   body:has(.tk-page) .cn-bar { top: 0; bottom: auto; padding-top: env(safe-area-inset-top); box-shadow: 0 4px 20px rgba(0, 0, 0, .35); }
 }
