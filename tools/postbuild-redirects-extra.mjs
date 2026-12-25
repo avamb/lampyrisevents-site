@@ -26,12 +26,12 @@ if (ids.length) {
   for (const r of ids) lines.push(`  if ($arg_id = "${r.id}") { return 301 ${r.to}; }`);
   lines.push('}');
 }
-// after_t2: Traefik keeps requests WITH order or reset parameters on WordPress (spec 63 section 7.3), so the site only ever sees the
-// parameter-free old shop pages. They answer 301 from T0, not a 404 for a customer's bookmark.
+// after_t2: the old shop pages. WordPress is gone, so an address with order or reset parameters is answered here too:
+// the parameters are dropped and the customer lands on the new page instead of a 404.
 let afterT2 = 0;
 for (const r of doc.after_t2 ?? []) {
   if (r.from.endsWith('/*')) lines.push(`location ^~ ${r.from.slice(0, -1)} { return 301 ${r.to}; }`);
-  else lines.push(`location = ${r.from} { if ($args = "") { return 301 ${r.to}; } }`);
+  else lines.push(`location = ${r.from} { return 301 ${r.to}; }`);
   afterT2++;
 }
 appendFileSync(file, lines.join('\n') + '\n');

@@ -7,6 +7,7 @@
    */
   import { onDestroy, onMount } from 'svelte';
   import { createOrderStatus } from 'arena-site-kit/headless/order-status';
+  import { paymentLink, UNPAID_AFTER_MS } from '../../lib/order-pending.ts';
   import { createArenaClient, storageKeys } from '../../lib/platform.ts';
   import { shareIcons } from './share-icons.ts';
 
@@ -15,7 +16,9 @@
     t: Strings;
     errors: Strings;
     orderLabel: string;
-    loading: string;
+    checking: string;
+    notPaid: string;
+    continuePayment: string;
     cancelledLabel: string;
     refundedLabel: string;
     apiBase: string;
@@ -26,7 +29,7 @@
     contactEmail: string;
     intl: string;
   }
-  let { t, errors, orderLabel, loading, cancelledLabel, refundedLabel, apiBase, feedToken, myTicketsPath, homePath, shareUrl, contactEmail, intl }: Props = $props();
+  let { t, errors, orderLabel, checking, notPaid, continuePayment, cancelledLabel, refundedLabel, apiBase, feedToken, myTicketsPath, homePath, shareUrl, contactEmail, intl }: Props = $props();
 
   // svelte-ignore state_referenced_locally
   const ctrl = createOrderStatus({
@@ -40,7 +43,13 @@
   let s = $state(ctrl.getState());
   let unsubscribe: (() => void) | null = null;
 
+  // True once the buyer has been on the page long enough for a pending order to be called unpaid.
+  let waited = $state(false);
+  let waitTimer: ReturnType<typeof setTimeout> | undefined;
+  const payUrl = $derived(paymentLink(s.status));
+
   onMount(() => {
+    waitTimer = setTimeout(() => (waited = true), UNPAID_AFTER_MS);
     unsubscribe = ctrl.subscribe((next) => {
       s = next;
     });
@@ -48,6 +57,7 @@
     s = ctrl.getState();
   });
   onDestroy(() => {
+    clearTimeout(waitTimer);
     unsubscribe?.();
     ctrl.dispose();
   });
@@ -74,10 +84,14 @@
     <p><a class="lp-button" href={myTicketsPath}>{t.accountButton}</a></p>
     <p><a href={homePath}>{t.toEvents}</a></p>
   {:else if s.view === 'pending'}
-    {#if !s.slow}
-      <p class="lp-personal__status"><span class="lp-spinner" aria-hidden="true"></span>{loading}</p>
+    {#if !s.slow && waited && payUrl}
+      <p class="lp-personal__status"><span class="lp-spinner" aria-hidden="true"></span>{notPaid}</p>
+      <p><a class="lp-button" href={payUrl}>{continuePayment}</a></p>
+    {:else if !s.slow}
+      <p class="lp-personal__status"><span class="lp-spinner" aria-hidden="true"></span>{checking}</p>
     {:else}
       <p class="lp-personal__status">{errors.unavailable} <a href="mailto:{contactEmail}">{contactEmail}</a></p>
+      {#if payUrl}<p><a class="lp-button" href={payUrl}>{continuePayment}</a></p>{/if}
       <p><a class="lp-button" href={myTicketsPath}>{t.accountButton}</a></p>
     {/if}
   {:else if s.view === 'paid'}
