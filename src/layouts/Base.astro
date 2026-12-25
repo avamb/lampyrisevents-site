@@ -62,22 +62,19 @@ const fullTitle = title.includes(brand.name) ? title : `${title} – ${brand.nam
     <link rel="apple-touch-icon" href="/_site/img/favicon-180x180.png" />
     <link rel="preload" href="/_site/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     {(lang === 'ru' || lang === 'uk') && <link rel="preload" href="/_site/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin />}
+    <script>
+      // Keep this the ONLY script block of this file (see page.ts), and before the slot: the widget script of the
+      // sales page must find its consent attributes.
+      import '../scripts/page.ts';
+    </script>
     <slot name="head" />
   </head>
-  <body data-ga4-id={personal ? undefined : tracking.ga4Id || undefined} data-meta-pixel-id={personal ? undefined : tracking.metaPixelId || undefined}>
+  <body data-personal={personal ? '' : undefined} data-ga4-id={personal ? undefined : tracking.ga4Id || undefined} data-meta-pixel-id={personal ? undefined : tracking.metaPixelId || undefined}>
     {chrome === 'site' && <Header lang={lang} current={current} switcher={switcher} />}
     <main id="content">
       <slot />
     </main>
     {chrome === 'site' && <Footer lang={lang} current={current} />}
-    <CookieBanner client:load text={t.cookie.text} accept={t.cookie.accept} decline={t.cookie.decline} label={t.cookie.settings} />
-    <script>
-      import '../scripts/menu.ts';
-    </script>
-    {!personal && (
-      <script>
-        import '../scripts/tracking.ts';
-      </script>
-    )}
+    <CookieBanner client:load text={t.x.cookieAsk} accept={t.cookie.accept} decline={t.cookie.decline} label={t.cookie.settings} />
   </body>
 </html>

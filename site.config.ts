@@ -36,7 +36,7 @@ export const widget = {
   apiBase: env.PUBLIC_ARENA_WIDGET_API === undefined ? arena.apiBase : env.PUBLIC_ARENA_WIDGET_API.trim(),
 };
 
-/** Tracking ids (notice mode: loaded until the visitor declines). Empty = no calls at all. */
+/** Tracking ids (loaded only after the visitor presses Accept in the cookie banner). Empty = no calls at all. */
 export const tracking = {
   metaPixelId: env.PUBLIC_META_PIXEL_ID || '',
   ga4Id: env.PUBLIC_GA4_ID || '',

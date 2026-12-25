@@ -69,6 +69,8 @@ main { flex: 1 0 auto; width: 100%; }
 .lp-footer ul { list-style: none; margin: 0; padding: 0; }
 .lp-footer li { margin: 0 0 7px; }
 .lp-footer li a { font-size: 14px; line-height: 24px; color: rgba(255, 255, 255, .85); }
+.lp-footer li button { font: inherit; font-size: 14px; line-height: 24px; padding: 0; border: 0; background: none; color: rgba(255, 255, 255, .85); text-align: left; cursor: pointer; }
+.lp-footer li button:hover { color: var(--lp-yellow); }
 .lp-footer li a:hover { color: var(--lp-yellow); }
 .lp-footer li a[aria-current='page'] { color: #fff; }
 .lp-footer__bar { border-top: 1px solid #262626; }
@@ -109,9 +111,12 @@ main { flex: 1 0 auto; width: 100%; }
 .cn-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; background: var(--lp-ink); color: #fff; box-shadow: 0 -4px 20px rgba(0, 0, 0, .35); }
 .cn-bar__container { max-width: calc(var(--lp-container) + 40px); margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 20px; }
 .cn-bar__text { flex: 1; font-size: 14px; line-height: 20px; }
-.cn-bar__buttons { display: flex; gap: 8px; flex: none; }
+/* Accept and Decline are equally prominent: one style, equal columns. */
+.cn-bar__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: none; }
 .cn-bar__button { font: 700 14px/1 var(--lp-font); padding: 11px 20px; border-radius: 6px; border: 2px solid var(--lp-yellow); background: var(--lp-yellow); color: var(--lp-ink); cursor: pointer; }
-.cn-bar__button--decline { background: transparent; color: #fff; border-color: #fff; }
+.cn-bar:focus { outline: none; }
+/* Opened on purpose from the footer: above everything, also the widget's checkout sheet. */
+.cn-bar--reopened { z-index: 2147483647; }
 .cn-bar__button:hover { filter: brightness(.95); }
 
 /* 404 */
@@ -149,6 +154,5 @@ main { flex: 1 0 auto; width: 100%; }
   .lp-footer__bar-inner { flex-direction: column-reverse; text-align: center; }
   .cn-bar__container { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 16px; }
   .cn-bar__text { font-size: 13px; line-height: 18px; }
-  .cn-bar__buttons { justify-content: stretch; }
-  .cn-bar__button { flex: 1; }
+  .cn-bar__button { padding: 11px 8px; }
 }

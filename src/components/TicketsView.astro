@@ -140,6 +140,7 @@ const preloadPayment = embeddedPayment ? (process.env.PRELOAD_PAYMENT || "stripe
           <span class="tk-foot__label">{t.x.needHelp}</span>
           <a href={pagePath('contacts', lang)}>{t.x.contactOrganiser}</a>
           <a href={pagePath('privacy-policy', lang)}>{t.footer.privacy}</a>
+          <button type="button" data-lp-cookie-settings>{t.cookie.settings}</button>
         </div>
         <div class="tk-foot__by">
           <span class="tk-foot__label">{t.x.ticketingBy}</span>

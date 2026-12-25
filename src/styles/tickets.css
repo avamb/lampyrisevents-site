@@ -37,6 +37,12 @@ arena-tickets {
 /* While the buyer is in the widget's checkout sheet (the widget sets data-cart-open on itself) the page's
    own "Buy tickets" is hidden: it would only scroll back to the plan behind the open payment window. */
 .tk-page:has(arena-tickets[data-cart-open]) .tk-pill--buy { display: none; }
+/* The cookie bar must never cover the widget's Pay button: it is hidden while a checkout sheet is open (it comes back
+   when the sheet closes; a bar the visitor opened from the footer stays), and on phones it sits at the top, because the widget's cart bar sticks to the bottom. */
+body:has(arena-tickets[data-cart-open]) .cn-bar:not(.cn-bar--reopened) { display: none; }
+@media (max-width: 767px) {
+  body:has(.tk-page) .cn-bar { top: 0; bottom: auto; padding-top: env(safe-area-inset-top); box-shadow: 0 4px 20px rgba(0, 0, 0, .35); }
+}
 .tk-pill--block { display: flex; width: 100%; margin-top: 16px; }
 .tk-pill:focus-visible, .tk-slider__nav:focus-visible, .tk-slider__dot:focus-visible { outline: 3px solid var(--lp-link); outline-offset: 2px; }
 
@@ -91,6 +97,7 @@ arena-tickets {
 .tk-foot__help, .tk-foot__by { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 .tk-foot__label { color: var(--lp-muted); }
 .tk-foot a { color: var(--lp-ink); text-decoration: underline; text-underline-offset: 3px; }
+.tk-foot button { font: inherit; padding: 0; border: 0; background: none; color: var(--lp-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .tk-foot__by a[aria-label='Arena'] { display: inline-flex; text-decoration: none; }
 .tk-foot__by img { display: block; height: 20px; width: auto; }
 .tk-foot__top { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; }

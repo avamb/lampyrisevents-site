@@ -46,6 +46,12 @@ export interface UiExtra {
   subscribe: string;
   newsletterSent: string;
   copyCode: string;
+  /** Order status page while the order is pending (src/components/islands/OrderStatus.svelte). */
+  checkingPayment: string;
+  orderNotPaid: string;
+  continuePayment: string;
+  /** Question of the cookie banner (replaces the notice text cookie.text of the JSON export). */
+  cookieAsk: string;
 }
 
 export const uiExtra: Record<string, UiExtra> = {
@@ -80,6 +86,10 @@ export const uiExtra: Record<string, UiExtra> = {
     subscribe: 'Subscribe',
     newsletterSent: 'Almost done: we sent you an e-mail, please confirm your subscription.',
     copyCode: 'Copy code',
+    checkingPayment: 'We are checking your payment…',
+    orderNotPaid: 'The order is not paid yet. If you have already paid, wait a minute: the page updates itself.',
+    continuePayment: 'Continue to payment',
+    cookieAsk: 'May we use cookies for analytics and advertising? Both stay off until you accept.',
   },
   cs: {
     gallery: 'Galerie',
@@ -112,6 +122,10 @@ export const uiExtra: Record<string, UiExtra> = {
     subscribe: 'Odebírat',
     newsletterSent: 'Skoro hotovo: poslali jsme vám e-mail, potvrďte prosím odběr.',
     copyCode: 'Kopírovat kód',
+    checkingPayment: 'Ověřujeme vaši platbu…',
+    orderNotPaid: 'Objednávka zatím není zaplacena. Pokud jste už zaplatili, počkejte minutu: stránka se sama aktualizuje.',
+    continuePayment: 'Pokračovat k platbě',
+    cookieAsk: 'Můžeme používat cookies pro analytiku a reklamu? Obojí zůstane vypnuté, dokud nedáte souhlas.',
   },
   de: {
     gallery: 'Galerie',
@@ -144,6 +158,10 @@ export const uiExtra: Record<string, UiExtra> = {
     subscribe: 'Abonnieren',
     newsletterSent: 'Fast geschafft: Wir haben Ihnen eine E-Mail geschickt, bitte bestätigen Sie das Abonnement.',
     copyCode: 'Code kopieren',
+    checkingPayment: 'Wir prüfen Ihre Zahlung…',
+    orderNotPaid: 'Die Bestellung ist noch nicht bezahlt. Falls Sie bereits bezahlt haben, warten Sie eine Minute: Die Seite aktualisiert sich von selbst.',
+    continuePayment: 'Weiter zur Zahlung',
+    cookieAsk: 'Dürfen wir Cookies für Analyse und Werbung verwenden? Beides bleibt aus, bis Sie zustimmen.',
   },
   et: {
     gallery: 'Galerii',
@@ -176,6 +194,10 @@ export const uiExtra: Record<string, UiExtra> = {
     subscribe: 'Telli',
     newsletterSent: 'Peaaegu valmis: saatsime sulle e-kirja, palun kinnita tellimus.',
     copyCode: 'Kopeeri kood',
+    checkingPayment: 'Kontrollime teie makset…',
+    orderNotPaid: 'Tellimus pole veel tasutud. Kui olete juba maksnud, oodake minut: leht uueneb ise.',
+    continuePayment: 'Jätka maksmisega',
+    cookieAsk: 'Kas võime kasutada küpsiseid analüütika ja reklaami jaoks? Mõlemad on välja lülitatud, kuni nõustute.',
   },
   fi: {
     gallery: 'Galleria',
@@ -208,6 +230,10 @@ export const uiExtra: Record<string, UiExtra> = {
     subscribe: 'Tilaa',
     newsletterSent: 'Melkein valmis: lähetimme sinulle sähköpostin, vahvista tilaus.',
     copyCode: 'Kopioi koodi',
+    checkingPayment: 'Tarkistamme maksuasi…',
+    orderNotPaid: 'Tilausta ei ole vielä maksettu. Jos olet jo maksanut, odota minuutti: sivu päivittyy itsestään.',
+    continuePayment: 'Jatka maksamaan',
+    cookieAsk: 'Saammeko käyttää evästeitä analytiikkaan ja mainontaan? Molemmat pysyvät pois päältä, kunnes hyväksyt.',
   },
   hu: {
     gallery: 'Galéria',
@@ -240,6 +266,10 @@ export const uiExtra: Record<string, UiExtra> = {
     subscribe: 'Feliratkozom',
     newsletterSent: 'Mindjárt kész: e-mailt küldtünk, kérjük, erősítse meg a feliratkozást.',
     copyCode: 'Kód másolása',
+    checkingPayment: 'Ellenőrizzük a fizetését…',
+    orderNotPaid: 'A rendelés még nincs kifizetve. Ha már fizetett, várjon egy percet: az oldal magától frissül.',
+    continuePayment: 'Tovább a fizetéshez',
+    cookieAsk: 'Használhatunk sütiket elemzéshez és hirdetésekhez? Amíg nem fogadja el, mindkettő kikapcsolva marad.',
   },
   lt: {
     gallery: 'Galerija',
@@ -272,6 +302,10 @@ export const uiExtra: Record<string, UiExtra> = {
     subscribe: 'Prenumeruoti',
     newsletterSent: 'Beveik baigta: išsiuntėme jums laišką, patvirtinkite prenumeratą.',
     copyCode: 'Kopijuoti kodą',
+    checkingPayment: 'Tikriname jūsų mokėjimą…',
+    orderNotPaid: 'Užsakymas dar neapmokėtas. Jei jau sumokėjote, palaukite minutę: puslapis atsinaujins pats.',
+    continuePayment: 'Tęsti mokėjimą',
+    cookieAsk: 'Ar galime naudoti slapukus analitikai ir reklamai? Kol nesutiksite, abi funkcijos bus išjungtos.',
   },
   lv: {
     gallery: 'Galerija',
@@ -304,6 +338,10 @@ export const uiExtra: Record<string, UiExtra> = {
     subscribe: 'Abonēt',
     newsletterSent: 'Gandrīz gatavs: nosūtījām jums e-pastu, lūdzu, apstipriniet abonēšanu.',
     copyCode: 'Kopēt kodu',
+    checkingPayment: 'Pārbaudām jūsu maksājumu…',
+    orderNotPaid: 'Pasūtījums vēl nav apmaksāts. Ja esat jau samaksājis, uzgaidiet minūti: lapa atjaunosies pati.',
+    continuePayment: 'Turpināt uz apmaksu',
+    cookieAsk: 'Vai drīkstam izmantot sīkdatnes analītikai un reklāmai? Abas funkcijas būs izslēgtas, līdz piekritīsiet.',
   },
   pl: {
     gallery: 'Galeria',
@@ -336,6 +374,10 @@ export const uiExtra: Record<string, UiExtra> = {
     subscribe: 'Zapisz się',
     newsletterSent: 'Prawie gotowe: wysłaliśmy e-mail, potwierdź zapis.',
     copyCode: 'Kopiuj kod',
+    checkingPayment: 'Sprawdzamy Twoją płatność…',
+    orderNotPaid: 'Zamówienie nie jest jeszcze opłacone. Jeśli płatność została już wykonana, poczekaj minutę: strona zaktualizuje się sama.',
+    continuePayment: 'Przejdź do płatności',
+    cookieAsk: 'Czy możemy używać plików cookie do analityki i reklamy? Obie funkcje są wyłączone, dopóki nie wyrazisz zgody.',
   },
   ru: {
     gallery: 'Галерея',
@@ -368,6 +410,10 @@ export const uiExtra: Record<string, UiExtra> = {
     subscribe: 'Подписаться',
     newsletterSent: 'Почти готово: мы отправили вам письмо, подтвердите подписку.',
     copyCode: 'Скопировать код',
+    checkingPayment: 'Проверяем вашу оплату…',
+    orderNotPaid: 'Заказ пока не оплачен. Если вы уже оплатили, подождите минуту: страница обновится сама.',
+    continuePayment: 'Перейти к оплате',
+    cookieAsk: 'Можно ли использовать файлы cookie для аналитики и рекламы? Они выключены, пока вы не согласитесь.',
   },
   uk: {
     gallery: 'Галерея',
@@ -400,5 +446,9 @@ export const uiExtra: Record<string, UiExtra> = {
     subscribe: 'Підписатися',
     newsletterSent: 'Майже готово: ми надіслали вам лист, підтвердіть підписку.',
     copyCode: 'Скопіювати код',
+    checkingPayment: 'Перевіряємо вашу оплату…',
+    orderNotPaid: 'Замовлення ще не оплачене. Якщо ви вже оплатили, зачекайте хвилину: сторінка оновиться сама.',
+    continuePayment: 'Перейти до оплати',
+    cookieAsk: 'Чи можна використовувати файли cookie для аналітики та реклами? Вони вимкнені, доки ви не погодитеся.',
   },
 };
